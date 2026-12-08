@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLab SAS 2026/2027 — Belajar & Kuis IPA Interaktif</title>
+    <meta name="description" content="BioLab SAS 2026/2027: persiapan Sumatif Akhir Semester IPA dengan peta 20 indikator kisi-kisi, materi interaktif, simulasi laboratorium, dan kuis dengan target penguasaan ≥ 90%.">
+    <meta name="theme-color" content="#059669">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310b981'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ecfdf5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23047857'/%3E%3C/svg%3E">
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat font Inter & Plus Jakarta Sans dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        bio: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        lab: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya tambahan untuk animasi halus, scrollbar rapi, dan efek interaktif */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-card {
+            backdrop-filter: blur(10px);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+        .glow-ready {
+            animation: pulseGlow 2s infinite;
+        }
+        /* Custom range slider */
+        input[type="range"]::-webkit-slider-thumb {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- NAVBAR ATAS -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 glass-card border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold shadow-md shrink-0">
+                        <!-- SVG Ikon Mikroskop/Sel -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">BioLab SAS</span>
+                        <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">IPA 2026/2027</span>
+                    </div>
+                </div>
+
+                <!-- Indikator Penguasaan Siswa (Target >= 90%) -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="hidden md:flex flex-col items-end">
+                        <div class="flex items-center gap-1.5 text-xs font-semibold">
+                            <span class="text-slate-500 dark:text-slate-400">Kesiapan Ujian (Target ≥90%):</span>
+                            <span id="headerMasteryText" class="font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+                        </div>
+                        <div class="w-40 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-1">
+                            <div id="headerMasteryBar" class="h-full bg-gradient-to-r from-amber-400 via-blue-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Mode Gelap / Terang -->
+                    <button id="themeToggleBtn" type="button" aria-label="Ganti tema gelap atau terang" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Utama -->
+            <nav class="flex items-center gap-1 sm:gap-2 py-2 overflow-x-auto no-scrollbar border-t border-slate-100 dark:border-slate-800/70" aria-label="Navigasi Utama">
+                <button data-tab="dashboard" class="nav-tab active flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm">
+                    <span>📊</span> Ringkasan &amp; Peta Kisi-Kisi
+                </button>
+                <button data-tab="materi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>📖</span> Materi Interaktif (20 Indikator)
+                </button>
+                <button data-tab="lab" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>🔬</span> Lab Simulasi IPA
+                </button>
+                <button data-tab="kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <span>🎯</span> Kuis Latihan SAS
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: DASHBOARD & PETA 20 KISI-KISI                       -->
+        <!-- ========================================================= -->
+        <section id="tab-dashboard" class="tab-panel space-y-6">
+            <!-- Hero Banner -->
+            <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
+                            <span>✨</span> Sumatif Akhir Semester • Tahun Ajaran 2026/2027
+                        </div>
+                        <h1 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+                            Taklukkan Seluruh 20 Indikator Kisi-Kisi IPA dengan Pemahaman ≥ 90%
+                        </h1>
+                        <p class="text-emerald-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Belajar bertahap mulai dari <strong>Sel &amp; Mikroskop</strong>, <strong>Gizi &amp; Pencernaan</strong>, <strong>Sirkulasi &amp; Pernapasan</strong>, <strong>Ekskresi</strong>, hingga <strong>Zat Aditif &amp; Adiktif</strong>. Setiap materi dilengkapi analogi mudah diingat, lab simulasi, dan kuis diagnostik dengan pembahasan lengkap.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchTab('materi')" class="px-5 py-2.5 rounded-xl bg-white text-emerald-700 font-bold text-sm hover:bg-emerald-50 transition shadow">
+                                Mulai Belajar Materi →
+                            </button>
+                            <button onclick="switchTab('kuis')" class="px-5 py-2.5 rounded-xl bg-emerald-900/40 hover:bg-emerald-900/60 text-white border border-white/25 font-bold text-sm transition">
+                                Uji Kemampuan Kuis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Target Penguasaan 90% -->
+                    <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-100">Status Penguasaan</span>
+                            <span id="dashBadgeStatus" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-900">Perlu Latihan</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="dashMasteryPercent" class="text-4xl sm:text-5xl font-display font-extrabold">0%</span>
+                            <span class="text-xs text-emerald-100">/ target 90% lulus tuntas</span>
+                        </div>
+                        <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
+                            <div id="dashMasteryBar" class="h-full bg-amber-300 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                            <div class="bg-black/20 rounded-xl p-2.5">
+                                <div class="text-emerald-100">Materi Dipelajari</div>
+                                <div id="dashReadCount" class="text-base font-bold mt-0.5">0 / 20</div>
+                            </div>
+                            <div class="bg-black/20 rounded-xl p-2.5">
+                                <div class="text-emerald-100">Skor Kuis Terbaik</div>
+                                <div id="dashBestQuiz" class="text-base font-bold mt-0.5">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panduan Strategi Mencapai >= 90% -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold mb-3">1</div>
+                    <h3 class="font-bold text-base mb-1">Baca Ringkasan &amp; Kunci Jebakan Soal</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Pahami perbedaan konsep yang sering tertukar di soal (misal: mekanis vs kimiawi, arteri vs vena, zat aditif vs adiktif).</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-9 h-9 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold mb-3">2</div>
+                    <h3 class="font-bold text-base mb-1">Eksperimen di Lab Simulasi</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Hitung perbesaran mikroskop, bandingkan sel tumbuhan &amp; hewan, lalu susun menu gizi seimbang sebelum olahraga.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold mb-3">3</div>
+                    <h3 class="font-bold text-base mb-1">Capai Skor ≥ 90% di Kuis SAS</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Kerjakan soal berbasis bacaan &amp; analisis. Setiap jawaban salah langsung menampilkan penjelasan mengapa opsi tersebut kurang tepat.</p>
+                </div>
+            </div>
+
+            <!-- Peta 20 Indikator Kisi-Kisi -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="font-display text-xl font-bold">Peta 20 Topik Belajar IPA</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Klik salah satu topik untuk langsung membuka ilustrasi &amp; ringkasan materinya.</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Dikuasai
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-slate-400"></span> Belum Dikuasai
+                        </span>
+                    </div>
+                </div>
+                <div id="gridIndicatorMap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: MATERI INTERAKTIF (20 TOPIK BERGAMBAR)              -->
+        <!-- ========================================================= -->
+        <section id="tab-materi" class="tab-panel hidden space-y-6">
+            <!-- Filter Topik & Pencarian -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                <div class="flex flex-wrap gap-2" id="topicFilterButtons">
+                    <button data-topic="ALL" class="topic-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition">Semua (20)</button>
+                    <button data-topic="Sel & Mikroskop" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Sel &amp; Mikroskop</button>
+                    <button data-topic="Gizi & Pencernaan" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Gizi &amp; Pencernaan</button>
+                    <button data-topic="Peredaran Darah & Pernapasan" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Darah &amp; Napas</button>
+                    <button data-topic="Ekskresi & Zat Aditif" class="topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Ekskresi &amp; Zat Aditif</button>
+                </div>
+
+                <div class="relative w-full lg:w-72">
+                    <input id="searchMateriInput" type="text" placeholder="Cari kata kunci (misal: nefron, arteri, enzim)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Daftar Kartu Materi 20 Indikator -->
+            <div id="materiCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: LABORATORIUM SIMULASI INTERAKTIF IPA                -->
+        <!-- ========================================================= -->
+        <section id="tab-lab" class="tab-panel hidden space-y-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 class="font-display text-2xl font-bold mb-1">🔬 Laboratorium Virtual IPA</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Praktik langsung konsep yang sering keluar di ujian: Mikroskop, Perbandingan Sel, Alur Sistem Tubuh, dan Menu Gizi Olahraga.</p>
+            </div>
+
+            <!-- SIMULASI 1: KALKULATOR & SIMULATOR MIKROSKOP (Indikator 16) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Simulasi 1 • Indikator 16</span>
+                        <h3 class="font-display text-xl font-bold">Kalkulator Perbesaran Total &amp; Fungsi Bagian Mikroskop</h3>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-semibold">Rumus: Lensa Okuler × Lensa Objektif</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">1. Pilih Lensa Okuler (dekat mata pengamat)</label>
+                            <div class="grid grid-cols-3 gap-2" id="okulerOptions">
+                                <button data-val="5" class="okuler-btn py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-bold text-sm">5×</button>
+                                <button data-val="10" class="okuler-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm">10×</button>
+                                <button data-val="15" class="okuler-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm">15×</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">2. Pilih Lensa Objektif (dekat preparat/objek)</label>
+                            <div class="grid grid-cols-4 gap-2" id="objektifOptions">
+                                <button data-val="4" class="objektif-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm">4×</button>
+                                <button data-val="10" class="objektif-btn py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-bold text-sm">10×</button>
+                                <button data-val="40" class="objektif-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm">40×</button>
+                                <button data-val="100" class="objektif-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm">100×</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="fokusSlider" class="flex justify-between text-sm font-semibold mb-1">
+                                <span>3. Atur Makrometer / Mikrometer (Ketajaman Fokus)</span>
+                                <span id="fokusLabel" class="text-emerald-600 dark:text-emerald-400">Fokus Tajam</span>
+                            </label>
+                            <input id="fokusSlider" type="range" min="0" max="100" value="50" class="w-full accent-emerald-600">
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Perhitungan Perbesaran Total:</div>
+                            <div id="microFormulaText" class="text-lg sm:text-xl font-display font-extrabold text-slate-900 dark:text-white mt-0.5">
+                                5× × 10× = <span class="text-emerald-600 dark:text-emerald-400">50×</span>
+                            </div>
+                            <p id="microDetailNote" class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                                Cocok untuk mengamati struktur jaringan luas sebelum diperbesar lebih detail.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Viewport Lensa Mikroskop -->
+                    <div class="lg:col-span-6 flex flex-col items-center justify-center">
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border-8 border-slate-800 dark:border-slate-700 bg-emerald-50 dark:bg-emerald-950/60 shadow-inner flex items-center justify-center overflow-hidden">
+                            <div id="microSpecimen" class="transition-all duration-300 flex items-center justify-center select-none" style="transform: scale(1); filter: blur(0px);">
+                                <!-- Ilustrasi Sel Tumbuhan dalam Lensa -->
+                                <svg class="w-32 h-32 text-emerald-700 dark:text-emerald-400" viewBox="0 0 120 120" fill="none">
+                                    <polygon points="25,15 95,15 110,60 95,105 25,105 10,60" stroke="currentColor" stroke-width="5" fill="rgba(16,185,129,0.12)"/>
+                                    <polygon points="31,21 89,21 102,60 89,99 31,99 18,60" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                                    <circle cx="60" cy="60" r="16" fill="#3b82f6" fill-opacity="0.35" stroke="#2563eb" stroke-width="2.5"/>
+                                    <ellipse cx="42" cy="40" rx="8" ry="5" fill="#10b981"/>
+                                    <ellipse cx="78" cy="42" rx="8" ry="5" fill="#10b981"/>
+                                    <ellipse cx="40" cy="80" rx="8" ry="5" fill="#10b981"/>
+                                    <ellipse cx="79" cy="78" rx="8" ry="5" fill="#10b981"/>
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-3 px-3 py-1 rounded-full bg-black/65 text-white text-xs font-mono">
+                                Zoom: <span id="microBadgeZoom">50×</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 text-center">
+                            <strong>Ingat Fungsi Bagian Mikroskop:</strong> Lensa Okuler (dekat mata), Lensa Objektif (dekat objek), Diafragma (mengatur cahaya), Makrometer (kasar), Mikrometer (halus).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULASI 2: PERBANDINGAN SEL TUMBUHAN vs SEL HEWAN (Indikator 1, 2, 3) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Simulasi 2 • Indikator 1, 2 &amp; 3</span>
+                    <h3 class="font-display text-xl font-bold">Perbandingan Struktur &amp; Organel Sel Tumbuhan vs Sel Hewan</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Sel Tumbuhan -->
+                    <div class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20 p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-display font-bold text-lg text-emerald-800 dark:text-emerald-300">🌿 Sel Tumbuhan</h4>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-200/80 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 font-semibold">Bentuk Tetap / Kaku</span>
+                        </div>
+                        <ul class="space-y-2 text-sm">
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/60 dark:border-slate-800">
+                                <strong>Dinding Sel:</strong> Memberi bentuk tetap &amp; perlindungan ekstra (<em>hanya pada sel tumbuhan</em>).
+                            </li>
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/60 dark:border-slate-800">
+                                <strong>Kloroplas (mengandung klorofil):</strong> Tempat <em>fotosintesis</em> mengubah energi cahaya menjadi energi kimia (glukosa).
+                            </li>
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/60 dark:border-slate-800">
+                                <strong>Vakuola Sentral Besar:</strong> Menyimpan cadangan air, zat makanan, dan menjaga turgiditas sel.
+                            </li>
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/60 dark:border-slate-800">
+                                <strong>Mitokondria &amp; Nukleus:</strong> Mitokondria menghasilkan energi (ATP) lewat respirasi sel; Nukleus mengatur seluruh aktivitas sel.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Sel Hewan -->
+                    <div class="rounded-2xl border-2 border-blue-500/40 bg-blue-50/40 dark:bg-blue-950/20 p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-display font-bold text-lg text-blue-800 dark:text-blue-300">🐾 Sel Hewan</h4>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-200/80 dark:bg-blue-800 text-blue-900 dark:text-blue-100 font-semibold">Bentuk Fleksibel</span>
+                        </div>
+                        <ul class="space-y-2 text-sm">
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200/60 dark:border-slate-800">
+                                <strong>Tidak memiliki Dinding Sel &amp; Kloroplas:</strong> Batas terluarnya adalah <em>membran sel</em> yang lentur.
+                            </li>
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200/60 dark:border-slate-800">
+                                <strong>Lisosom:</strong> Pencernaan intraseluler &amp; menghancurkan organel rusak/zat asing (lebih menonjol pada sel hewan).
+                            </li>
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200/60 dark:border-slate-800">
+                                <strong>Sentrosom / Sentriol:</strong> Berperan penting dalam pembelahan sel hewan.
+                            </li>
+                            <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200/60 dark:border-slate-800">
+                                <strong>Vakuola Kecil / Tidak Permanen:</strong> Jika ada, ukurannya kecil dibanding vakuola sel tumbuhan.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULASI 3: PERANCANG MENU SARAPAN SEBELUM OLAHRAGA (Indikator 4 & 5) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Simulasi 3 • Indikator 4 &amp; 5</span>
+                    <h3 class="font-display text-xl font-bold">Simulator Menu Sarapan Gizi Seimbang Sebelum Olahraga</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Pilih kombinasi makanan di bawah ini dan lihat analisis kecukupan energi &amp; gizi sebelum berolahraga.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="foodMenuList">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <div class="lg:col-span-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-base">Evaluasi Gizi Sarapan</h4>
+                            <div class="text-sm flex justify-between">
+                                <span>Total Energi (Karbohidrat/Lemak):</span>
+                                <strong id="mealEnergyVal" class="text-emerald-600 dark:text-emerald-400">0 kkal</strong>
+                            </div>
+                            <div class="text-sm flex justify-between">
+                                <span>Sumber Protein &amp; Zat Besi:</span>
+                                <strong id="mealProteinStatus" class="text-slate-700 dark:text-slate-200">Belum dipilih</strong>
+                            </div>
+                            <div class="text-sm flex justify-between">
+                                <span>Vitamin, Mineral &amp; Air:</span>
+                                <strong id="mealMicroStatus" class="text-slate-700 dark:text-slate-200">Belum dipilih</strong>
+                            </div>
+                            <div id="mealFeedbackBox" class="p-3.5 rounded-xl bg-amber-100/80 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm leading-relaxed">
+                                Pilih karbohidrat kompleks (sumber energi stabil), protein/zat besi (pembentuk jaringan &amp; pengangkut oksigen), serta buah/sayur &amp; air agar stamina olahraga optimal tanpa mudah lemas.
+                            </div>
+                        </div>
+                        <button id="resetMealBtn" type="button" class="w-full py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-bold transition">
+                            Reset Pilihan Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: KUIS LATIHAN INTERAKTIF SAS (TARGET >= 90%)        -->
+        <!-- ========================================================= -->
+        <section id="tab-kuis" class="tab-panel hidden space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Bank Soal SAS IPA (20 Indikator)</span>
+                        <h2 class="font-display text-2xl font-bold">Kuis Persiapan Ujian — Target Minimal 90%</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Setiap soal mewakili indikator kisi-kisi. Jawab dengan teliti dan baca pembahasan setelah memilih jawaban.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="quizModeSelect" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                            <option value="all">Semua 20 Soal (Full Kisi-Kisi)</option>
+                            <option value="weak">Fokus Indikator Belum Dikuasai</option>
+                            <option value="10">Mode Cepat (10 Soal Acak)</option>
+                        </select>
+                        <button id="startQuizBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition">
+                            Mulai / Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Kuis Aktif -->
+            <div id="quizActiveContainer" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="flex items-center justify-between gap-4 text-sm font-semibold">
+                    <span id="quizProgressLabel" class="text-slate-600 dark:text-slate-300">Soal 1 dari 20</span>
+                    <span id="quizScoreLive" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Skor Saat Ini: 0</span>
+                </div>
+
+                <!-- Progress Bar Soal -->
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quizProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 5%"></div>
+                </div>
+
+                <!-- Badge Indikator Soal -->
+                <div>
+                    <span id="quizIndicatorTag" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
+                        Indikator #1
+                    </span>
+                </div>
+
+                <!-- Bacaan / Stimulus Soal -->
+                <div id="quizStimulusBox" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-emerald-500 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                    <!-- Stimulus bacaan -->
+                </div>
+
+                <!-- Pertanyaan -->
+                <h3 id="quizQuestionText" class="font-display text-lg sm:text-xl font-bold leading-snug">
+                    <!-- Teks pertanyaan -->
+                </h3>
+
+                <!-- Pilihan Jawaban -->
+                <div id="quizOptionsList" class="space-y-3">
+                    <!-- Opsi A/B/C/D -->
+                </div>
+
+                <!-- Pembahasan Jawaban -->
+                <div id="quizExplanationBox" class="hidden p-4 sm:p-5 rounded-2xl border text-sm leading-relaxed space-y-2">
+                    <!-- Pembahasan -->
+                </div>
+
+                <!-- Tombol Navigasi Soal -->
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button id="prevQuestionBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold disabled:opacity-40 transition">
+                        ← Sebelumnya
+                    </button>
+                    <button id="nextQuestionBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+                        Soal Berikutnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ringkasan Hasil Akhir Kuis -->
+            <div id="quizResultSummary" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-5">
+                <div id="resultEmoji" class="text-5xl">🏆</div>
+                <h3 id="resultTitle" class="font-display text-2xl sm:text-3xl font-extrabold">Hasil Kuis SAS IPA</h3>
+                <p id="resultScoreText" class="text-lg font-semibold text-slate-600 dark:text-slate-300"></p>
+                <div id="resultMessageBox" class="max-w-2xl mx-auto p-4 rounded-2xl text-sm leading-relaxed"></div>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button id="retryQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+                        Kerjakan Lagi
+                    </button>
+                    <button onclick="switchTab('materi')" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm transition">
+                        Tinjau Ulang Materi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>BioLab SAS IPA • Kisi-Kisi Sumatif Akhir Semester Tahun Ajaran 2026/2027</span>
+            <span>Progres disimpan otomatis di peramban (LocalStorage) • Siap GitHub Pages</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- DATA KISI-KISI, MATERI, LAB & BANK SOAL KUIS (JAVASCRIPT)   -->
+    <!-- ========================================================= -->
+    <script>
+        // Helper untuk menghasilkan ilustrasi SVG yang tajam, edukatif, dan menarik di setiap topik
+        function getTopicIllustration(no) {
+            const svgs = {
+                1: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 dark:from-emerald-950/50 dark:to-sky-950/50 p-2">
+                        <polygon points="35,18 95,18 110,55 95,92 35,92 20,55" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="3.5"/>
+                        <circle cx="65" cy="55" r="12" fill="#047857"/>
+                        <ellipse cx="45" cy="36" rx="7" ry="4" fill="#16a34a"/>
+                        <ellipse cx="83" cy="72" rx="7" ry="4" fill="#16a34a"/>
+                        <text x="65" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">Sel Tumbuhan (Kaku)</text>
+                        <path d="M180,25 C215,15 245,35 240,65 C235,90 190,95 170,72 C155,55 160,32 180,25 Z" fill="#3b82f6" fill-opacity="0.2" stroke="#2563eb" stroke-width="3"/>
+                        <circle cx="202" cy="55" r="13" fill="#1d4ed8"/>
+                        <circle cx="182" cy="44" r="4" fill="#60a5fa"/>
+                        <text x="202" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">Sel Hewan (Lentur)</text>
+                    </svg>`,
+                2: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-lime-50 to-emerald-50 dark:from-lime-950/40 dark:to-emerald-950/50 p-2">
+                        <circle cx="52" cy="32" r="14" fill="#facc15"/>
+                        <path d="M72,38 L108,48" stroke="#eab308" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <ellipse cx="155" cy="55" rx="45" ry="26" fill="#22c55e" fill-opacity="0.25" stroke="#15803d" stroke-width="3"/>
+                        <rect x="132" y="43" width="16" height="6" rx="3" fill="#15803d"/>
+                        <rect x="132" y="53" width="16" height="6" rx="3" fill="#15803d"/>
+                        <rect x="160" y="47" width="16" height="6" rx="3" fill="#15803d"/>
+                        <rect x="160" y="57" width="16" height="6" rx="3" fill="#15803d"/>
+                        <text x="155" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Kloroplas → Fotosintesis (Glukosa + O₂)</text>
+                    </svg>`,
+                3: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/40 dark:to-purple-950/50 p-2">
+                        <circle cx="65" cy="52" r="24" fill="#6366f1" fill-opacity="0.25" stroke="#4f46e5" stroke-width="3"/>
+                        <circle cx="65" cy="52" r="9" fill="#4338ca"/>
+                        <text x="65" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#3730a3">Nukleus (Pusat)</text>
+                        <ellipse cx="150" cy="52" rx="26" ry="15" fill="#f97316" fill-opacity="0.25" stroke="#ea580c" stroke-width="2.5"/>
+                        <path d="M132,52 Q140,42 150,52 T168,52" fill="none" stroke="#c2410c" stroke-width="2"/>
+                        <text x="150" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a3412">Mitokondria (ATP)</text>
+                        <circle cx="222" cy="44" r="5" fill="#9333ea"/><circle cx="236" cy="56" r="5" fill="#9333ea"/><circle cx="218" cy="62" r="5" fill="#9333ea"/>
+                        <text x="228" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#6b21a8">Ribosom (Protein)</text>
+                    </svg>`,
+                4: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/50 p-2">
+                        <rect x="28" y="28" width="90" height="52" rx="12" fill="#f59e0b" fill-opacity="0.2" stroke="#d97706" stroke-width="2.5"/>
+                        <text x="73" y="51" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">Sarapan Gizi</text>
+                        <text x="73" y="66" text-anchor="middle" font-size="9.5" fill="#92400e">Karbo + Protein</text>
+                        <path d="M126,54 L154,54" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+                        <polygon points="154,48 164,54 154,60" fill="#10b981"/>
+                        <rect x="170" y="28" width="84" height="52" rx="12" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="2.5"/>
+                        <text x="212" y="51" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">Energi Stabil</text>
+                        <text x="212" y="66" text-anchor="middle" font-size="9.5" fill="#047857">Olahraga Kuat</text>
+                    </svg>`,
+                5: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/40 dark:to-emerald-950/50 p-2">
+                        <circle cx="140" cy="55" r="42" fill="#ffffff" stroke="#10b981" stroke-width="3"/>
+                        <path d="M140,55 L140,13 A42,42 0 0,1 182,55 Z" fill="#f59e0b" fill-opacity="0.45"/>
+                        <path d="M140,55 L182,55 A42,42 0 0,1 140,97 Z" fill="#ef4444" fill-opacity="0.4"/>
+                        <path d="M140,55 L140,97 A42,42 0 0,1 98,55 Z" fill="#22c55e" fill-opacity="0.45"/>
+                        <path d="M140,55 L98,55 A42,42 0 0,1 140,13 Z" fill="#3b82f6" fill-opacity="0.35"/>
+                        <text x="52" y="34" font-size="9.5" font-weight="bold" fill="#1d4ed8">Air &amp; Mineral</text>
+                        <text x="52" y="84" font-size="9.5" font-weight="bold" fill="#15803d">Buah &amp; Sayur</text>
+                        <text x="195" y="34" font-size="9.5" font-weight="bold" fill="#b45309">Karbohidrat</text>
+                        <text x="195" y="84" font-size="9.5" font-weight="bold" fill="#b91c1c">Protein / Fe</text>
+                    </svg>`,
+                6: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-950/40 dark:to-pink-950/50 p-2">
+                        <rect x="24" y="36" width="66" height="36" rx="8" fill="#a855f7" fill-opacity="0.25" stroke="#7e22ce" stroke-width="2.5"/>
+                        <text x="57" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">Amilum</text>
+                        <path d="M98,54 L132,54" stroke="#ec4899" stroke-width="3"/>
+                        <circle cx="115" cy="34" r="13" fill="#ec4899" fill-opacity="0.2" stroke="#db2777" stroke-width="2"/>
+                        <text x="115" y="37" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#be185d">Enzim</text>
+                        <rect x="142" y="36" width="52" height="36" rx="8" fill="#10b981" fill-opacity="0.25" stroke="#059669" stroke-width="2.5"/>
+                        <text x="168" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">Gula</text>
+                        <rect x="202" y="36" width="52" height="36" rx="8" fill="#10b981" fill-opacity="0.25" stroke="#059669" stroke-width="2.5"/>
+                        <text x="228" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">Gula</text>
+                    </svg>`,
+                7: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-orange-50 to-cyan-50 dark:from-orange-950/40 dark:to-cyan-950/50 p-2">
+                        <rect x="20" y="22" width="110" height="66" rx="12" fill="#f97316" fill-opacity="0.18" stroke="#ea580c" stroke-width="2.5"/>
+                        <text x="75" y="46" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9a3412">MEKANIS</text>
+                        <text x="75" y="62" text-anchor="middle" font-size="9" fill="#7c2d12">Gigi &amp; Gerak Lambung</text>
+                        <text x="75" y="75" text-anchor="middle" font-size="8.5" fill="#9a3412">(Ukuran jadi kecil)</text>
+                        <rect x="150" y="22" width="110" height="66" rx="12" fill="#06b6d4" fill-opacity="0.18" stroke="#0891b2" stroke-width="2.5"/>
+                        <text x="205" y="46" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#155e75">KIMIAWI</text>
+                        <text x="205" y="62" text-anchor="middle" font-size="9" fill="#164e63">Bantuan Enzim</text>
+                        <text x="205" y="75" text-anchor="middle" font-size="8.5" fill="#155e75">(Zat jadi sederhana)</text>
+                    </svg>`,
+                8: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-rose-50 to-amber-50 dark:from-rose-950/40 dark:to-amber-950/50 p-2">
+                        <circle cx="48" cy="46" r="17" fill="#ef4444"/>
+                        <text x="48" y="82" text-anchor="middle" font-size="9" font-weight="bold" fill="#b91c1c">Eritrosit (O₂)</text>
+                        <circle cx="112" cy="46" r="17" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+                        <circle cx="112" cy="46" r="7" fill="#6366f1"/>
+                        <text x="112" y="82" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">Leukosit (Imun)</text>
+                        <polygon points="175,30 190,46 175,62 160,46" fill="#f59e0b"/>
+                        <text x="175" y="82" text-anchor="middle" font-size="9" font-weight="bold" fill="#b45309">Trombosit (Beku)</text>
+                        <rect x="218" y="30" width="38" height="32" rx="8" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+                        <text x="237" y="82" text-anchor="middle" font-size="9" font-weight="bold" fill="#854d0e">Plasma</text>
+                    </svg>`,
+                9: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-red-50 to-blue-50 dark:from-red-950/40 dark:to-blue-950/50 p-2">
+                        <rect x="24" y="34" width="100" height="30" rx="15" fill="#ef4444" fill-opacity="0.25" stroke="#dc2626" stroke-width="5"/>
+                        <path d="M44,49 L104,49" stroke="#dc2626" stroke-width="2.5"/>
+                        <polygon points="104,44 114,49 104,54" fill="#dc2626"/>
+                        <text x="74" y="84" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">Arteri: Dinding Tebal</text>
+                        <rect x="156" y="34" width="100" height="30" rx="15" fill="#3b82f6" fill-opacity="0.2" stroke="#2563eb" stroke-width="2"/>
+                        <path d="M196,34 L206,49 L196,64" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+                        <text x="206" y="84" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">Vena: Punya Katup</text>
+                    </svg>`,
+                10: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-blue-50 via-purple-50 to-red-50 dark:from-blue-950/40 dark:to-red-950/50 p-2">
+                        <rect x="20" y="36" width="64" height="36" rx="10" fill="#3b82f6" fill-opacity="0.25" stroke="#2563eb" stroke-width="2"/>
+                        <text x="52" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">Jantung</text>
+                        <path d="M88,43 L132,43" stroke="#2563eb" stroke-width="2.5"/>
+                        <text x="110" y="36" text-anchor="middle" font-size="8" font-weight="bold" fill="#1d4ed8">Art. Pulmo (CO₂)</text>
+                        <ellipse cx="164" cy="54" rx="26" ry="20" fill="#ec4899" fill-opacity="0.25" stroke="#db2777" stroke-width="2"/>
+                        <text x="164" y="57" text-anchor="middle" font-size="9" font-weight="bold" fill="#9d174d">Paru-Paru</text>
+                        <path d="M132,65 L88,65" stroke="#dc2626" stroke-width="2.5"/>
+                        <text x="110" y="84" text-anchor="middle" font-size="8" font-weight="bold" fill="#b91c1c">Vena Pulmo (O₂)</text>
+                        <text x="234" y="57" text-anchor="middle" font-size="9" font-weight="bold" fill="#6b21a8">Peredaran Kecil</text>
+                    </svg>`,
+                11: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-sky-50 to-rose-50 dark:from-sky-950/40 dark:to-rose-950/50 p-2">
+                        <path d="M40,22 L40,52 L24,68 M40,52 L56,68" stroke="#0284c7" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <circle cx="24" cy="74" r="9" fill="#38bdf8" fill-opacity="0.4" stroke="#0284c7" stroke-width="2"/>
+                        <circle cx="56" cy="74" r="9" fill="#38bdf8" fill-opacity="0.4" stroke="#0284c7" stroke-width="2"/>
+                        <text x="42" y="98" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">Alveolus</text>
+                        <rect x="108" y="28" width="148" height="54" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <text x="182" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Pertukaran Gas Difusi</text>
+                        <text x="182" y="67" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#059669">O₂ Masuk Darah ⇄ CO₂ Keluar</text>
+                    </svg>`,
+                12: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-950/40 dark:to-yellow-950/50 p-2">
+                        <rect x="16" y="32" width="72" height="44" rx="10" fill="#f59e0b" fill-opacity="0.25" stroke="#d97706" stroke-width="2"/>
+                        <text x="52" y="52" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">1. Filtrasi</text>
+                        <text x="52" y="65" text-anchor="middle" font-size="8" fill="#b45309">Urine Primer</text>
+                        <path d="M90,54 L102,54" stroke="#d97706" stroke-width="2.5"/>
+                        <rect x="104" y="32" width="74" height="44" rx="10" fill="#eab308" fill-opacity="0.25" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="141" y="52" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#854d0e">2. Reabsorpsi</text>
+                        <text x="141" y="65" text-anchor="middle" font-size="8" fill="#a16207">Urine Sekunder</text>
+                        <path d="M180,54 L192,54" stroke="#d97706" stroke-width="2.5"/>
+                        <rect x="194" y="32" width="72" height="44" rx="10" fill="#10b981" fill-opacity="0.25" stroke="#059669" stroke-width="2"/>
+                        <text x="230" y="52" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">3. Augmentasi</text>
+                        <text x="230" y="65" text-anchor="middle" font-size="8" fill="#047857">Urine Sebenarnya</text>
+                    </svg>`,
+                13: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-950/40 dark:to-pink-950/50 p-2">
+                        <circle cx="62" cy="54" r="26" fill="#ef4444" fill-opacity="0.2" stroke="#dc2626" stroke-width="3"/>
+                        <text x="62" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">Hb + O₂</text>
+                        <path d="M98,54 L128,54" stroke="#dc2626" stroke-width="3"/>
+                        <rect x="136" y="28" width="122" height="52" rx="12" fill="#ffffff" stroke="#fda4af" stroke-width="2"/>
+                        <text x="197" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#9f1239">Jika Hb Rendah (Anemia):</text>
+                        <text x="197" y="66" text-anchor="middle" font-size="9" fill="#be123c">Pasokan O₂ Turun → Lemas</text>
+                    </svg>`,
+                14: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-emerald-50 to-rose-50 dark:from-emerald-950/40 dark:to-rose-950/50 p-2">
+                        <rect x="20" y="24" width="110" height="62" rx="12" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="2.5"/>
+                        <text x="75" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#065f46">ZAT ADITIF</text>
+                        <text x="75" y="64" text-anchor="middle" font-size="8.5" fill="#047857">Tambahan Pangan</text>
+                        <text x="75" y="76" text-anchor="middle" font-size="8" fill="#065f46">(Warna, Rasa, Awet)</text>
+                        <rect x="150" y="24" width="110" height="62" rx="12" fill="#f43f5e" fill-opacity="0.2" stroke="#e11d48" stroke-width="2.5"/>
+                        <text x="205" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9f1239">ZAT ADIKTIF</text>
+                        <text x="205" y="64" text-anchor="middle" font-size="8.5" fill="#be123c">Picu Kecanduan</text>
+                        <text x="205" y="76" text-anchor="middle" font-size="8" fill="#9f1239">(Nikotin, Narkotika)</text>
+                    </svg>`,
+                15: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-amber-50 to-sky-50 dark:from-amber-950/40 dark:to-sky-950/50 p-2">
+                        <rect x="22" y="30" width="96" height="48" rx="12" fill="#f59e0b" fill-opacity="0.22" stroke="#d97706" stroke-width="2"/>
+                        <text x="70" y="51" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">Makanan Kotor</text>
+                        <text x="70" y="65" text-anchor="middle" font-size="8.5" fill="#b45309">(Bakteri / Virus)</text>
+                        <path d="M124,54 L148,54" stroke="#0284c7" stroke-width="3"/>
+                        <rect x="154" y="30" width="104" height="48" rx="12" fill="#0ea5e9" fill-opacity="0.2" stroke="#0284c7" stroke-width="2"/>
+                        <text x="206" y="51" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#075985">Penyerapan Air</text>
+                        <text x="206" y="65" text-anchor="middle" font-size="8.5" fill="#0369a1">Terganggu → Diare</text>
+                    </svg>`,
+                16: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-slate-100 to-emerald-50 dark:from-slate-800 dark:to-emerald-950/50 p-2">
+                        <rect x="52" y="16" width="16" height="32" rx="3" fill="#334155"/>
+                        <path d="M60,48 C88,48 92,82 65,86" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="36" y="64" width="44" height="5" fill="#0f172a"/>
+                        <rect x="34" y="86" width="54" height="7" rx="3" fill="#1e293b"/>
+                        <rect x="115" y="28" width="142" height="54" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+                        <text x="186" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">Perbesaran Total =</text>
+                        <text x="186" y="67" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#059669">Okuler × Objektif</text>
+                    </svg>`,
+                17: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-teal-50 to-orange-50 dark:from-teal-950/40 dark:to-orange-950/50 p-2">
+                        <path d="M55,20 L55,55 L38,88 M55,55 L74,88" stroke="#0d9488" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <line x1="42" y1="62" x2="56" y2="54" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+                        <text x="56" y="102" text-anchor="middle" font-size="9" font-weight="bold" fill="#115e59">Katup Epiglotis</text>
+                        <rect x="112" y="26" width="146" height="56" rx="12" fill="#ffffff" stroke="#f97316" stroke-width="2"/>
+                        <text x="185" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a3412">Menelan → Epiglotis Tutup</text>
+                        <text x="185" y="64" text-anchor="middle" font-size="8.5" fill="#7c2d12">Jika bicara saat makan → Tersedak</text>
+                    </svg>`,
+                18: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/50 p-2">
+                        <text x="140" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">Mulut → Kerongkongan → Lambung</text>
+                        <path d="M140,42 L140,56" stroke="#10b981" stroke-width="2.5"/>
+                        <polygon points="135,55 145,55 140,62" fill="#10b981"/>
+                        <rect x="24" y="66" width="232" height="28" rx="10" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="2"/>
+                        <text x="140" y="84" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">Usus Halus → Usus Besar → Anus</text>
+                    </svg>`,
+                19: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-violet-50 to-amber-50 dark:from-violet-950/40 dark:to-amber-950/50 p-2">
+                        <ellipse cx="56" cy="54" rx="22" ry="30" fill="#8b5cf6" fill-opacity="0.25" stroke="#7c3aed" stroke-width="3"/>
+                        <text x="56" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#5b21b6">Ginjal</text>
+                        <path d="M86,54 L112,54" stroke="#7c3aed" stroke-width="3"/>
+                        <rect x="118" y="26" width="142" height="56" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+                        <text x="189" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#5b21b6">Buang Racun Metabolisme</text>
+                        <text x="189" y="65" text-anchor="middle" font-size="8.5" fill="#6d28d9">Menjaga Keseimbangan Tubuh</text>
+                    </svg>`,
+                20: `<svg viewBox="0 0 280 110" class="w-full h-28 rounded-xl bg-gradient-to-r from-emerald-50 via-blue-50 to-rose-50 dark:from-emerald-950/40 dark:to-rose-950/50 p-2">
+                        <rect x="18" y="22" width="74" height="28" rx="8" fill="#10b981" fill-opacity="0.25" stroke="#059669" stroke-width="2"/>
+                        <text x="55" y="40" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#065f46">Pencernaan (Gizi)</text>
+                        <rect x="18" y="60" width="74" height="28" rx="8" fill="#0ea5e9" fill-opacity="0.25" stroke="#0284c7" stroke-width="2"/>
+                        <text x="55" y="78" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Pernapasan (O₂)</text>
+                        <path d="M96,36 L124,54 M96,74 L124,54" stroke="#e11d48" stroke-width="2.5"/>
+                        <rect x="126" y="32" width="136" height="44" rx="12" fill="#f43f5e" fill-opacity="0.2" stroke="#e11d48" stroke-width="2.5"/>
+                        <text x="194" y="51" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9f1239">Peredaran Darah</text>
+                        <text x="194" y="65" text-anchor="middle" font-size="8.5" fill="#be123c">Kirim ke Sel → Energi</text>
+                    </svg>`
+            };
+            return svgs[no] || "";
+        }
+
+        // Data 20 Materi Ringkas & Tips Belajar (Langsung Inti Materi Tanpa Teks Kisi-Kisi Panjang)
+        const kisiKisiData = [
+            {
+                no: 1,
+                topic: "Sel & Mikroskop",
+                tp: "Perbedaan Sel Tumbuhan dan Sel Hewan",
+                summary: "Sel tumbuhan memiliki dinding sel yang kaku, kloroplas untuk fotosintesis, serta vakuola sentral berukuran besar. Sel hewan tidak memiliki dinding sel maupun kloroplas sehingga bentuknya fleksibel, dan memiliki sentriol serta lisosom.",
+                tip: "Ingat 2 pembeda utama sel tumbuhan: Dinding Sel & Kloroplas."
+            },
+            {
+                no: 2,
+                topic: "Sel & Mikroskop",
+                tp: "Fungsi Organel Sel Tumbuhan",
+                summary: "Kloroplas menjalankan fotosintesis untuk membuat glukosa dari cahaya matahari. Dinding sel menjaga bentuk sel tetap kokoh, sedangkan vakuola besar menyimpan cadangan air dan nutrisi.",
+                tip: "Fotosintesis = Kloroplas; Pembentuk Energi ATP = Mitokondria."
+            },
+            {
+                no: 3,
+                topic: "Sel & Mikroskop",
+                tp: "Fungsi Organel Utama pada Sel",
+                summary: "Nukleus (inti sel) mengatur seluruh aktivitas sel. Membran sel mengontrol zat yang keluar-masuk sel, ribosom merakit protein, dan badan Golgi mengemas zat untuk diedarkan.",
+                tip: "Nukleus = Otak sel; Ribosom = Pabrik protein."
+            },
+            {
+                no: 4,
+                topic: "Gizi & Pencernaan",
+                tp: "Hubungan Keberagaman Zat Gizi & Energi Tubuh",
+                summary: "Karbohidrat adalah sumber energi utama, lemak menjadi cadangan energi, protein memperbaiki jaringan, serta vitamin, mineral, dan air menjaga kelancaran metabolisme. Tanpa sarapan, cadangan glukosa turun sehingga tubuh mudah lemas saat olahraga.",
+                tip: "Kurang sarapan = glukosa darah rendah = cepat lelah & kurang fokus."
+            },
+            {
+                no: 5,
+                topic: "Gizi & Pencernaan",
+                tp: "Menu Sarapan Gizi Seimbang Sebelum Olahraga",
+                summary: "Menu ideal sebelum olahraga menggabungkan karbohidrat kompleks (nasi, roti gandum, atau oat), protein & zat besi (telur, ikan, tempe), buah/sayur, serta air putih yang cukup.",
+                tip: "Pilih karbohidrat kompleks + protein + buah + air; hindari gorengan berlebih."
+            },
+            {
+                no: 6,
+                topic: "Gizi & Pencernaan",
+                tp: "Peran & Sifat Enzim Pencernaan",
+                summary: "Enzim mempercepat reaksi pemecahan makanan tanpa ikut habis bereaksi dan bekerja spesifik pada zat tertentu. Contohnya amilase (amilum → gula), pepsin (protein → pepton), dan lipase (lemak → asam lemak & gliserol).",
+                tip: "Enzim bekerja spesifik (1 enzim untuk 1 jenis substrat) & dipengaruhi suhu/pH."
+            },
+            {
+                no: 7,
+                topic: "Gizi & Pencernaan",
+                tp: "Pencernaan Mekanis vs Pencernaan Kimiawi",
+                summary: "Pencernaan mekanis menghancurkan ukuran fisik makanan tanpa mengubah zat kimianya (kunyahan gigi & adukan otot lambung). Pencernaan kimiawi mengubah molekul kompleks menjadi sederhana dengan bantuan enzim.",
+                tip: "Fisik/otot = Mekanis; Bantuan enzim = Kimiawi."
+            },
+            {
+                no: 8,
+                topic: "Peredaran Darah & Pernapasan",
+                tp: "Fungsi Komponen Penyusun Darah",
+                summary: "Eritrosit (sel darah merah) mengangkut oksigen, leukosit (sel darah putih) membasmi kuman penyakit, trombosit (keping darah) membekukan darah saat luka, dan plasma darah mengedarkan sari makanan.",
+                tip: "Eritrosit = O₂; Leukosit = Imun; Trombosit = Beku; Plasma = Sari makanan."
+            },
+            {
+                no: 9,
+                topic: "Peredaran Darah & Pernapasan",
+                tp: "Ciri Pembuluh Darah Arteri dan Vena",
+                summary: "Arteri (nadi) mengalirkan darah keluar dari jantung dengan dinding tebal, elastis, dan tekanan kuat. Vena (balik) mengalirkan darah menuju jantung, berdinding lebih tipis, serta memiliki banyak katup pencegah aliran balik.",
+                tip: "Arteri = Away (meninggalkan jantung, tebal); Vena = punya katup."
+            },
+            {
+                no: 10,
+                topic: "Peredaran Darah & Pernapasan",
+                tp: "Jalur Arteri Pulmonalis & Vena Pulmonalis",
+                summary: "Pada peredaran darah kecil, arteri pulmonalis membawa darah kaya CO₂ dari bilik kanan jantung menuju paru-paru. Setelah pertukaran gas, vena pulmonalis membawa darah kaya O₂ dari paru-paru kembali ke serambi kiri.",
+                tip: "Arteri pulmonalis = kaya CO₂ ke paru-paru; Vena pulmonalis = kaya O₂ ke jantung."
+            },
+            {
+                no: 11,
+                topic: "Peredaran Darah & Pernapasan",
+                tp: "Jalur Napas & Tempat Pertukaran Gas",
+                summary: "Udara masuk melewati hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus. Pertukaran O₂ dan CO₂ terjadi secara difusi di alveolus. Saat aktivitas berat, frekuensi napas meningkat untuk memasok O₂ lebih banyak.",
+                tip: "Pertukaran gas O₂ dan CO₂ selalu terjadi di Alveolus."
+            },
+            {
+                no: 12,
+                topic: "Ekskresi & Zat Aditif",
+                tp: "3 Tahapan Pembentukan Urine di Ginjal",
+                summary: "Pertama, filtrasi di glomerulus menyaring darah menjadi urine primer. Kedua, reabsorpsi di tubulus proksimal menyerap kembali zat berguna (glukosa, air) menjadi urine sekunder. Ketiga, augmentasi menambah zat sisa menjadi urine sesungguhnya.",
+                tip: "Urutan wajib: Filtrasi (primer) → Reabsorpsi (sekunder) → Augmentasi (sebenarnya)."
+            },
+            {
+                no: 13,
+                topic: "Peredaran Darah & Pernapasan",
+                tp: "Fungsi Hemoglobin & Gangguan Anemia",
+                summary: "Hemoglobin (Hb) di dalam eritrosit berfungsi mengikat oksigen untuk diedarkan ke seluruh sel tubuh. Kekurangan Hb menyebabkan anemia sehingga pasokan O₂ berkurang dan tubuh cepat lemas, pucat, serta pusing.",
+                tip: "Hb rendah → O₂ ke sel berkurang → pembentukan energi turun → cepat lelah."
+            },
+            {
+                no: 14,
+                topic: "Ekskresi & Zat Aditif",
+                tp: "Perbedaan Zat Aditif dan Zat Adiktif",
+                summary: "Zat aditif adalah bahan tambahan pangan untuk memberi warna, rasa, aroma, atau mengawetkan makanan. Zat adiktif adalah zat yang memicu ketergantungan/kecanduan seperti nikotin pada rokok atau narkotika.",
+                tip: "Aditif = tambahan makanan; Adiktif = bikin kecanduan."
+            },
+            {
+                no: 15,
+                topic: "Gizi & Pencernaan",
+                tp: "Kebersihan Makanan & Penyebab Diare",
+                summary: "Makanan tidak higienis dapat mengandung bakteri atau virus yang menginfeksi saluran cerna. Infeksi ini mengganggu penyerapan air di usus besar sehingga feses menjadi encer (diare) dan memicu dehidrasi.",
+                tip: "Diare = infeksi kuman makanan kotor + gangguan penyerapan air di usus besar."
+            },
+            {
+                no: 16,
+                topic: "Sel & Mikroskop",
+                tp: "Bagian Mikroskop & Perbesaran Total",
+                summary: "Lensa okuler (dekat mata) dan lensa objektif (dekat objek) memperbesar bayangan benda. Makrometer mengatur fokus kasar, mikrometer mengatur fokus halus, dan diafragma mengatur cahaya. Perbesaran total = Okuler × Objektif.",
+                tip: "Kalikan angkanya: misal Okuler 10× dan Objektif 40× = 400×."
+            },
+            {
+                no: 17,
+                topic: "Gizi & Pencernaan",
+                tp: "Koordinasi Menelan & Pernapasan (Epiglotis)",
+                summary: "Saat menelan makanan, katup epiglotis menutup pangkal tenggorokan (trakea) agar makanan masuk ke kerongkongan. Berbicara atau tertawa saat makan mengganggu penutupan epiglotis sehingga makanan masuk ke saluran napas dan membuat tersedak.",
+                tip: "Epiglotis adalah katup penjaga persimpangan tenggorokan & kerongkongan."
+            },
+            {
+                no: 18,
+                topic: "Gizi & Pencernaan",
+                tp: "Urutan Perjalanan Makanan di Saluran Cerna",
+                summary: "Makanan bergerak berurutan dari mulut → kerongkongan → lambung → usus halus (penyerapan sari makanan) → usus besar (penyerapan air & pembusukan sisa) → rektum → anus.",
+                tip: "Ingat urutannya: Mulut → Kerongkongan → Lambung → Usus Halus → Usus Besar → Anus."
+            },
+            {
+                no: 19,
+                topic: "Ekskresi & Zat Aditif",
+                tp: "Tujuan Sistem Ekskresi & Pengeluaran Zat Sisa",
+                summary: "Metabolisme sel menghasilkan limbah seperti urea, CO₂, dan kelebihan garam. Sistem ekskresi (ginjal, paru-paru, kulit, hati) membuang zat sisa tersebut agar tidak meracuni sel dan menjaga keseimbangan (homeostasis) tubuh.",
+                tip: "Zat sisa metabolisme bersifat racun jika menumpuk sehingga wajib dibuang."
+            },
+            {
+                no: 20,
+                topic: "Peredaran Darah & Pernapasan",
+                tp: "Kerja Sama Pencernaan & Peredaran Darah",
+                summary: "Sistem pencernaan memecah makanan menjadi sari makanan (seperti glukosa) dan menyerapnya di usus halus. Sistem peredaran darah lalu mengangkut sari makanan tersebut bersama oksigen dari paru-paru ke seluruh sel untuk menghasilkan energi.",
+                tip: "Pencernaan siapkan nutrisi + Napas siapkan O₂ → Darah edarkan ke seluruh sel."
+            }
+        ];
+
+        // Bank Soal Kuis (20 Soal — 1 Soal per Indikator Kisi-Kisi)
+        const quizQuestions = [
+            {
+                id: 1,
+                indicatorNo: 1,
+                mode: "all",
+                stimulus: "Seorang siswa mengamati dua preparat di bawah mikroskop. Preparat X menunjukkan sel berbentuk segi enam yang kaku dengan batas luar tebal serta memiliki butir hijau, sedangkan Preparat Y berbentuk tidak beraturan/lentur tanpa dinding luar yang tebal.",
+                question: "Berdasarkan pengamatan tersebut, identifikasi yang tepat mengenai Preparat X dan Preparat Y adalah...",
+                options: [
+                    "Preparat X adalah sel hewan karena memiliki dinding sel; Preparat Y adalah sel tumbuhan.",
+                    "Preparat X adalah sel tumbuhan karena memiliki dinding sel yang memberi bentuk tetap; Preparat Y adalah sel hewan.",
+                    "Preparat X adalah sel hewan karena tidak memiliki kloroplas; Preparat Y adalah sel tumbuhan.",
+                    "Keduanya adalah sel tumbuhan karena memiliki inti sel dan sitoplasma."
+                ],
+                answer: 1,
+                explanation: "Benar! Sel tumbuhan memiliki dinding sel yang kaku dan tebal sehingga bentuknya cenderung tetap, sedangkan sel hewan tidak memiliki dinding sel sehingga bentuknya lebih fleksibel."
+            },
+            {
+                id: 2,
+                indicatorNo: 2,
+                mode: "all",
+                stimulus: "Daun tanaman bayam berwarna hijau segar dan mampu menghasilkan glukosa ketika terkena sinar matahari pada siang hari.",
+                question: "Organel pada sel tumbuhan yang berperan langsung dalam proses pembuatan glukosa tersebut adalah...",
+                options: [
+                    "Lisosom, karena mencerna sisa zat makanan.",
+                    "Sentriol, karena mengatur pembelahan inti sel.",
+                    "Kloroplas, karena mengandung klorofil untuk fotosintesis.",
+                    "Ribosom, karena menyimpan cadangan air."
+                ],
+                answer: 2,
+                explanation: "Tepat! Kloroplas memiliki pigmen hijau klorofil yang menyerap energi cahaya matahari untuk berlangsungnya proses fotosintesis menghasilkan glukosa."
+            },
+            {
+                id: 3,
+                indicatorNo: 3,
+                mode: "all",
+                stimulus: "Di dalam sebuah sel hidup, terdapat bagian yang mengendalikan seluruh kegiatan sel, organel tempat perakitan protein, serta bagian yang mengatur lalu lintas zat keluar-masuk sel.",
+                question: "Pasangan organel/bagian sel yang sesuai dengan urutan fungsi tersebut adalah...",
+                options: [
+                    "Nukleus – Ribosom – Membran sel",
+                    "Mitokondria – Vakuola – Dinding sel",
+                    "Badan Golgi – Kloroplas – Nukleus",
+                    "Vakuola – Lisosom – Sitoplasma"
+                ],
+                answer: 0,
+                explanation: "Benar! Nukleus adalah pusat kendali aktivitas sel, ribosom berperan dalam sintesis protein, dan membran sel mengatur keluar-masuknya zat."
+            },
+            {
+                id: 4,
+                indicatorNo: 4,
+                mode: "all",
+                stimulus: "Raka berangkat sekolah dan langsung mengikuti latihan lari pagi tanpa sarapan. Di pertengahan latihan, Raka merasa pusing, lemas, dan tenaganya cepat habis.",
+                question: "Analisis hubungan antara kebiasaan Raka dan kondisi tubuhnya yang paling tepat adalah...",
+                options: [
+                    "Tubuh kelebihan karbohidrat sehingga otot mengalami kram.",
+                    "Asupan zat gizi sumber energi kurang sehingga pasokan energi untuk aktivitas otot menurun.",
+                    "Kadar oksigen dalam darah terlalu tinggi sehingga memicu rasa kantuk.",
+                    "Protein dalam tubuh berubah menjadi racun saat berolahraga."
+                ],
+                answer: 1,
+                explanation: "Tepat! Tanpa sarapan, cadangan energi (terutama glukosa dari karbohidrat) tidak mencukupi kebutuhan peningkatan aktivitas fisik saat olahraga sehingga tubuh cepat lemas."
+            },
+            {
+                id: 5,
+                indicatorNo: 5,
+                mode: "all",
+                stimulus: "Besok pagi Sinta akan mengikuti lomba lari jarak menengah pukul 07.00 WIB. Ia ingin menyiapkan menu sarapan dengan gizi seimbang sebelum bertanding.",
+                question: "Menu sarapan manakah yang paling sesuai untuk memenuhi kebutuhan energi dan gizi sebelum berolahraga?",
+                options: [
+                    "Segelas kopi manis dan dua potong gorengan berminyak.",
+                    "Nasi/roti gandum, telur rebus, irisan buah pisang/pepaya, dan air putih yang cukup.",
+                    "Hanya minum air putih tanpa makanan apa pun agar perut terasa ringan.",
+                    "Keripik kentang kemasan dan minuman bersoda."
+                ],
+                answer: 1,
+                explanation: "Benar! Kombinasi karbohidrat kompleks (energi stabil), protein (telur), vitamin/mineral/serat (buah), serta hidrasi air putih mendukung performa olahraga secara seimbang."
+            },
+            {
+                id: 6,
+                indicatorNo: 6,
+                mode: "all",
+                stimulus: "Dalam sistem pencernaan, enzim bekerja membantu memecah molekul makanan kompleks menjadi molekul yang lebih sederhana.",
+                question: "Pernyataan yang benar mengenai karakteristik dan fungsi enzim pencernaan adalah...",
+                options: [
+                    "Enzim habis bereaksi setelah memecah satu molekul makanan.",
+                    "Semua enzim pencernaan dapat memecah semua jenis zat makanan tanpa kekhususan.",
+                    "Enzim berfungsi sebagai biokatalisator yang mempercepat reaksi dan bekerja spesifik pada substrat tertentu.",
+                    "Enzim tidak dipengaruhi oleh suhu maupun tingkat keasaman (pH)."
+                ],
+                answer: 2,
+                explanation: "Tepat! Enzim berperan sebagai biokatalisator yang mempercepat reaksi tanpa ikut habis bereaksi serta bekerja secara spesifik pada substrat tertentu."
+            },
+            {
+                id: 7,
+                indicatorNo: 7,
+                mode: "all",
+                stimulus: "Ketika mengunyah sepotong singkong, gigi memotong dan menghancurkan makanan, sementara enzim amilase dalam air ludah mulai mengubah amilum menjadi maltosa.",
+                question: "Perbedaan pencernaan mekanis dan kimiawi berdasarkan peristiwa tersebut adalah...",
+                options: [
+                    "Pencernaan mekanis melibatkan enzim, sedangkan kimiawi hanya menggunakan gigi.",
+                    "Pencernaan mekanis mengubah ukuran fisik makanan tanpa mengubah zat kimianya, sedangkan kimiawi mengubah zat secara kimiawi dengan enzim.",
+                    "Pencernaan mekanis hanya terjadi di usus halus, sedangkan kimiawi hanya di mulut.",
+                    "Keduanya tidak mengubah bentuk maupun susunan zat makanan."
+                ],
+                answer: 1,
+                explanation: "Benar! Mengunyah oleh gigi adalah pencernaan mekanis (perubahan fisik), sedangkan kerja enzim amilase memecah amilum adalah pencernaan kimiawi."
+            },
+            {
+                id: 8,
+                indicatorNo: 8,
+                mode: "all",
+                stimulus: "Saat seseorang terluka kecil di jari, darah yang keluar perlahan membeku sehingga pendarahan berhenti, sementara sel darah tertentu juga menjaga tubuh dari infeksi kuman.",
+                question: "Fungsi komponen darah yang sesuai dengan peristiwa tersebut adalah...",
+                options: [
+                    "Trombosit berperan dalam pembekuan darah; leukosit berperan melawan kuman penyakit.",
+                    "Eritrosit berperan dalam pembekuan darah; plasma darah melawan kuman penyakit.",
+                    "Leukosit berperan mengangkut oksigen; trombosit mengangkut sari makanan.",
+                    "Plasma darah membekukan darah; eritrosit menghasilkan antibodi."
+                ],
+                answer: 0,
+                explanation: "Tepat! Trombosit (keping darah) berperan penting dalam proses pembekuan darah, sedangkan leukosit (sel darah putih) berfungsi dalam pertahanan tubuh melawan kuman."
+            },
+            {
+                id: 9,
+                indicatorNo: 9,
+                mode: "all",
+                stimulus: "Pembuluh darah pada manusia memiliki struktur yang disesuaikan dengan arah dan tekanan aliran darahnya.",
+                question: "Pernyataan yang tepat mengenai ciri pembuluh darah arteri dan vena adalah...",
+                options: [
+                    "Arteri memiliki dinding tipis dan banyak katup di sepanjang pembuluh.",
+                    "Vena mengalirkan darah keluar dari jantung dengan tekanan sangat tinggi.",
+                    "Arteri umumnya berdinding tebal dan elastis karena menahan tekanan darah dari jantung, sedangkan vena umumnya memiliki katup untuk mencegah aliran balik.",
+                    "Semua pembuluh arteri selalu membawa darah kaya karbon dioksida."
+                ],
+                answer: 2,
+                explanation: "Benar! Pembuluh arteri berdinding tebal dan elastis untuk menahan tekanan aliran darah yang dipompa jantung, sedangkan vena memiliki katup agar darah mengalir searah."
+            },
+            {
+                id: 10,
+                indicatorNo: 10,
+                mode: "all",
+                stimulus: "Perhatikan jalur peredaran darah kecil: darah dari bilik kanan dipompa melalui pembuluh X menuju paru-paru, lalu kembali ke serambi kiri jantung melalui pembuluh Y.",
+                question: "Pembuluh X dan pembuluh Y beserta karakteristik darah yang diangkutnya adalah...",
+                options: [
+                    "X = arteri pulmonalis (kaya CO₂ menuju paru-paru); Y = vena pulmonalis (kaya O₂ dari paru-paru ke jantung).",
+                    "X = vena pulmonalis (kaya O₂ menuju paru-paru); Y = arteri pulmonalis (kaya CO₂ dari paru-paru).",
+                    "X = aorta (kaya CO₂ menuju paru-paru); Y = vena cava (kaya O₂ ke bilik kanan).",
+                    "X = arteri pulmonalis (kaya O₂ menuju paru-paru); Y = vena pulmonalis (kaya CO₂ ke bilik kiri)."
+                ],
+                answer: 0,
+                explanation: "Tepat! Arteri pulmonalis membawa darah kaya CO₂ dari bilik kanan ke paru-paru, sedangkan vena pulmonalis membawa darah kaya O₂ dari paru-paru menuju serambi kiri."
+            },
+            {
+                id: 11,
+                indicatorNo: 11,
+                mode: "all",
+                stimulus: "Saat bersepeda menanjak, frekuensi napas seseorang meningkat untuk memenuhi kebutuhan oksigen dan mengeluarkan karbon dioksida.",
+                question: "Pernyataan yang benar mengenai jalur masuk udara dan tempat pertukaran gas pada pernapasan manusia adalah...",
+                options: [
+                    "Udara masuk melalui hidung → trakea → bronkus → bronkiolus, dan pertukaran gas terjadi di faring.",
+                    "Udara masuk melalui hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus, dan pertukaran gas terjadi di alveolus.",
+                    "Pertukaran oksigen dan karbon dioksida terjadi di dalam trakea.",
+                    "Saat aktivitas fisik meningkat, frekuensi napas menurun agar oksigen dihemat."
+                ],
+                answer: 1,
+                explanation: "Benar! Udara menuju alveolus melalui saluran pernapasan, dan difusi pertukaran gas O₂ serta CO₂ berlangsung di alveolus."
+            },
+            {
+                id: 12,
+                indicatorNo: 12,
+                mode: "all",
+                stimulus: "Di dalam nefron ginjal, darah disaring dan zat-zat diolah secara bertahap hingga terbentuk urine sesungguhnya.",
+                question: "Pernyataan yang tepat mengenai tahapan pembentukan urine adalah...",
+                options: [
+                    "Filtrasi terjadi di glomerulus menghasilkan urine primer; reabsorpsi menyerap kembali zat berguna seperti glukosa dan air.",
+                    "Augmentasi adalah tahap penyaringan darah pertama di glomerulus.",
+                    "Reabsorpsi membuang seluruh air kembali ke kandung kemih tanpa penyaringan.",
+                    "Urutan yang benar adalah augmentasi → filtrasi → reabsorpsi."
+                ],
+                answer: 0,
+                explanation: "Tepat! Tahapan pembentukan urine adalah filtrasi (di glomerulus → urine primer), reabsorpsi (penyerapan kembali zat berguna → urine sekunder), dan augmentasi (penambahan zat sisa → urine sesungguhnya)."
+            },
+            {
+                id: 13,
+                indicatorNo: 13,
+                mode: "all",
+                stimulus: "Dina sering merasa pusing, cepat lelah, dan tampak pucat. Hasil pemeriksaan menunjukkan kadar hemoglobin dalam darahnya di bawah normal (anemia).",
+                question: "Pernyataan yang tepat mengenai fungsi hemoglobin dan pengaruhnya terhadap kondisi Dina adalah...",
+                options: [
+                    "Hemoglobin berfungsi membekukan darah, sehingga kurangnya Hb menyebabkan mimisan terus-menerus.",
+                    "Hemoglobin mengikat oksigen untuk diedarkan ke sel tubuh; kekurangan Hb mengurangi pasokan O₂ sehingga energi sel berkurang dan tubuh cepat lelah.",
+                    "Hemoglobin menghancurkan bakteri sehingga anemia membuat tubuh kelebihan leukosit.",
+                    "Hemoglobin hanya berfungsi mengangkut sisa urine ke ginjal."
+                ],
+                answer: 1,
+                explanation: "Benar! Hemoglobin mengikat O₂ untuk dibawa ke seluruh jaringan. Kadar Hb rendah berarti distribusi O₂ berkurang sehingga pembentukan energi melambat dan tubuh mudah lelah."
+            },
+            {
+                id: 14,
+                indicatorNo: 14,
+                mode: "all",
+                stimulus: "Dalam kehidupan sehari-hari, kita mengenal bahan tambahan pangan seperti pewarna/pengawet serta zat yang dapat menimbulkan ketergantungan seperti nikotin pada rokok.",
+                question: "Perbedaan yang tepat antara zat aditif dan zat adiktif adalah...",
+                options: [
+                    "Zat aditif selalu berupa narkotika, sedangkan zat adiktif selalu berupa pemanis alami.",
+                    "Zat aditif ditambahkan pada makanan/minuman untuk tujuan tertentu (mengawetkan, mewarnai, memberi rasa), sedangkan zat adiktif menimbulkan efek ketergantungan/kecanduan.",
+                    "Zat adiktif aman dikonsumsi dalam jumlah berapapun karena berasal dari tumbuhan.",
+                    "Zat aditif dan zat adiktif memiliki fungsi dan dampak yang sama persis."
+                ],
+                answer: 1,
+                explanation: "Tepat! Zat aditif digunakan pada pangan (seperti pengawet, pewarna, penyedap), sedangkan zat adiktif bersifat menimbulkan ketergantungan/kecanduan."
+            },
+            {
+                id: 15,
+                indicatorNo: 15,
+                mode: "all",
+                stimulus: "Setelah membeli jajanan terbuka di pinggir jalan yang kurang bersih, seorang anak mengalami buang air besar encer berkali-kali dalam sehari.",
+                question: "Pernyataan yang tepat mengenai hubungan kejadian tersebut dengan gangguan pencernaan adalah...",
+                options: [
+                    "Makanan tidak higienis dapat membawa kuman penyebab diare, yang berkaitan dengan gangguan penyerapan air sehingga feses menjadi encer.",
+                    "Diare terjadi karena usus besar menyerap terlalu banyak air dari feses.",
+                    "Kebersihan makanan tidak berpengaruh terhadap kesehatan saluran pencernaan.",
+                    "Diare selalu disebabkan oleh kelebihan konsumsi serat buah."
+                ],
+                answer: 0,
+                explanation: "Benar! Kuman dari makanan yang tidak higienis dapat memicu infeksi dan gangguan penyerapan air di usus besar sehingga terjadi diare (feses encer)."
+            },
+            {
+                id: 16,
+                indicatorNo: 16,
+                mode: "all",
+                stimulus: "Seorang siswa menggunakan mikroskop dengan lensa okuler 10× dan lensa objektif 40× untuk mengamati sayatan melintang batang.",
+                question: "Berapakah perbesaran total bayangan yang diamati siswa tersebut?",
+                options: [
+                    "50×",
+                    "140×",
+                    "400×",
+                    "4.000×"
+                ],
+                answer: 2,
+                explanation: "Tepat! Perbesaran total = perbesaran lensa okuler × perbesaran lensa objektif = 10× × 40× = 400×."
+            },
+            {
+                id: 17,
+                indicatorNo: 17,
+                mode: "all",
+                stimulus: "Budi makan sambil berbicara dan tertawa terbahak-bahak. Tiba-tiba ia batuk keras dan tersedak karena ada butiran makanan yang nyasar.",
+                question: "Analisis penyebab terganggunya proses menelan berdasarkan koordinasi organ adalah...",
+                options: [
+                    "Lambung berkontraksi terlalu kuat sehingga mendorong makanan ke mulut.",
+                    "Koordinasi penutupan saluran pernapasan oleh epiglotis saat menelan terganggu sehingga makanan masuk ke saluran napas.",
+                    "Usus halus menutup jalurnya sehingga makanan naik ke kerongkongan.",
+                    "Air liur berhenti diproduksi secara mendadak di kerongkongan."
+                ],
+                answer: 1,
+                explanation: "Benar! Saat menelan, epiglotis seharusnya menutup saluran pernapasan agar makanan masuk ke kerongkongan. Jika koordinasinya terganggu, makanan bisa masuk ke saluran napas (tersedak)."
+            },
+            {
+                id: 18,
+                indicatorNo: 18,
+                mode: "all",
+                stimulus: "Makanan yang kita makan akan melewati serangkaian organ pencernaan utama dari awal hingga sisa pencernaan dikeluarkan.",
+                question: "Urutan perjalanan makanan pada saluran pencernaan manusia yang tepat adalah...",
+                options: [
+                    "Mulut → lambung → kerongkongan → usus besar → usus halus → anus.",
+                    "Mulut → kerongkongan → lambung → usus halus → usus besar → anus.",
+                    "Kerongkongan → mulut → lambung → usus halus → anus → usus besar.",
+                    "Mulut → usus halus → lambung → kerongkongan → usus besar → anus."
+                ],
+                answer: 1,
+                explanation: "Tepat! Jalur utama pencernaan makanan adalah mulut → kerongkongan → lambung → usus halus → usus besar → anus."
+            },
+            {
+                no: 19,
+                id: 19,
+                indicatorNo: 19,
+                mode: "all",
+                stimulus: "Selama beraktivitas, sel-sel tubuh melakukan metabolisme yang menghasilkan zat sisa seperti urea dan kelebihan garam.",
+                question: "Mengapa tubuh perlu mengeluarkan zat sisa metabolisme melalui sistem ekskresi (seperti ginjal)?",
+                options: [
+                    "Karena zat sisa metabolisme jika menumpuk dapat bersifat racun dan mengganggu keseimbangan (homeostasis) tubuh.",
+                    "Karena zat sisa metabolisme merupakan sumber energi cadangan utama.",
+                    "Agar sel darah merah dapat berubah menjadi sel darah putih.",
+                    "Supaya makanan tidak perlu dicerna lagi di lambung."
+                ],
+                answer: 0,
+                explanation: "Benar! Zat sisa metabolisme berpotensi meracuni sel dan mengganggu homeostasis jika dibiarkan menumpuk, sehingga harus dikeluarkan melalui proses ekskresi."
+            },
+            {
+                id: 20,
+                indicatorNo: 20,
+                mode: "all",
+                stimulus: "Glukosa hasil pencernaan makanan diserap di usus halus, sementara oksigen masuk melalui paru-paru agar sel-sel tubuh dapat menghasilkan energi.",
+                question: "Keterkaitan antara sistem pencernaan dan sistem peredaran darah dalam memenuhi kebutuhan tersebut adalah...",
+                options: [
+                    "Sistem peredaran darah mencerna makanan secara kimiawi, sedangkan sistem pencernaan memompa darah ke paru-paru.",
+                    "Sistem pencernaan menyediakan sari makanan dan peredaran darah mengangkut sari makanan bersama oksigen ke seluruh sel tubuh.",
+                    "Sistem pencernaan hanya bekerja saat sistem peredaran darah berhenti.",
+                    "Sistem peredaran darah menggantikan fungsi usus halus dalam menyerap air."
+                ],
+                answer: 1,
+                explanation: "Tepat! Sistem pencernaan mengolah dan menyerap zat gizi, lalu sistem peredaran darah mengedarkannya bersama oksigen ke seluruh sel tubuh untuk menghasilkan energi."
+            }
+        ];
+
+        // Data Menu Sarapan untuk Simulasi Lab 3 (Indikator 4 & 5)
+        const foodItems = [
+            { id: "nasi", name: "Nasi / Roti Gandum", kcal: 180, type: "karbo", label: "Karbohidrat Kompleks (Energi Stabil)" },
+            { id: "telur", name: "Telur Rebus & Tempe", kcal: 150, type: "protein", label: "Protein & Zat Besi (Jaringan & Hb)" },
+            { id: "pisang", name: "Pisang & Jeruk", kcal: 95, type: "mikro", label: "Vitamin, Kalium & Serat" },
+            { id: "air", name: "Air Putih 300 mL", kcal: 0, type: "air", label: "Hidrasi & Keseimbangan Suhu" },
+            { id: "gorengan", name: "Gorengan Tepung Berlebih", kcal: 260, type: "lemak_berat", label: "Tinggi Lemak Jenuh" },
+            { id: "soda", name: "Minuman Manis Bersoda", kcal: 140, type: "gula_sederhana", label: "Gula Sederhana (Lonjakan Singkat)" }
+        ];
+
+        // State Aplikasi dengan LocalStorage
+        const STORAGE_KEY = "biolab_sas_2026_state_v1";
+        let appState = {
+            readIndicators: [],
+            masteredIndicators: [],
+            bestQuizPercent: 0,
+            theme: "light"
+        };
+
+        // State Kuis Aktif
+        let currentQuizSet = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // { questionIndex: optionIndex }
+
+        // State Lab Mikroskop & Menu
+        let okulerVal = 5;
+        let objektifVal = 10;
+        let fokusVal = 50;
+        let selectedFoods = new Set(["nasi", "telur", "air"]);
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (err) {
+                console.error("Gagal memuat state:", err);
+            }
+            if (appState.theme === "dark") {
+                document.documentElement.classList.add("dark");
+            } else {
+                document.documentElement.classList.remove("dark");
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.error("Gagal menyimpan state:", err);
+            }
+        }
+
+        // Hitung persentase penguasaan siswa (gabungan indikator dikuasai dari kuis & penandaan belajar)
+        function calculateMasteryPercent() {
+            const total = kisiKisiData.length; // 20
+            // Bobot: indikator yang sudah terjawab benar di kuis dihitung penuh; yang baru ditandai dipelajari dihitung 0.5
+            let scoreSum = 0;
+            for (let i = 1; i <= total; i++) {
+                if (appState.masteredIndicators.includes(i)) {
+                    scoreSum += 1;
+                } else if (appState.readIndicators.includes(i)) {
+                    scoreSum += 0.5;
+                }
+            }
+            return Math.min(100, Math.round((scoreSum / total) * 100));
+        }
+
+        function updateMasteryUI() {
+            const pct = calculateMasteryPercent();
+            const readCount = appState.readIndicators.length;
+
+            document.getElementById("headerMasteryText").textContent = `${pct}%`;
+            document.getElementById("headerMasteryBar").style.width = `${pct}%`;
+
+            document.getElementById("dashMasteryPercent").textContent = `${pct}%`;
+            document.getElementById("dashMasteryBar").style.width = `${pct}%`;
+            document.getElementById("dashReadCount").textContent = `${readCount} / 20`;
+            document.getElementById("dashBestQuiz").textContent = `${appState.bestQuizPercent}%`;
+
+            const badge = document.getElementById("dashBadgeStatus");
+            if (pct >= 90) {
+                badge.textContent = "Siap Ujian (≥90%) 🎉";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-300 text-emerald-950";
+            } else if (pct >= 60) {
+                badge.textContent = "Hampir Target";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-300 text-slate-900";
+            } else {
+                badge.textContent = "Perlu Latihan";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-300 text-slate-900";
+            }
+
+            renderIndicatorMap();
+        }
+
+        // Navigasi Tab
+        function switchTab(tabName) {
+            document.querySelectorAll(".tab-panel").forEach(panel => {
+                panel.classList.add("hidden");
+            });
+            const targetPanel = document.getElementById(`tab-${tabName}`);
+            if (targetPanel) {
+                targetPanel.classList.remove("hidden");
+            }
+
+            document.querySelectorAll(".nav-tab").forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = "nav-tab active flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm";
+                } else {
+                    btn.className = "nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Render Peta 20 Indikator di Dashboard
+        function renderIndicatorMap() {
+            const container = document.getElementById("gridIndicatorMap");
+            container.innerHTML = kisiKisiData.map(item => {
+                const isMastered = appState.masteredIndicators.includes(item.no);
+                const isRead = appState.readIndicators.includes(item.no);
+
+                let cardStyle = "border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-emerald-400";
+                let statusBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Belum</span>`;
+
+                if (isMastered) {
+                    cardStyle = "border-emerald-400/70 bg-emerald-50/60 dark:bg-emerald-950/25";
+                    statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">Tuntas ✓</span>`;
+                } else if (isRead) {
+                    cardStyle = "border-blue-300/70 bg-blue-50/50 dark:bg-blue-950/20";
+                    statusBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">Dibaca</span>`;
+                }
+
+                return `
+                    <button type="button" onclick="openIndicatorDetail(${item.no})" class="text-left p-3.5 rounded-2xl border ${cardStyle} transition flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">Indikator #${item.no}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100 line-clamp-2">${item.tp}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">${item.topic}</div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function openIndicatorDetail(no) {
+            if (!appState.readIndicators.includes(no)) {
+                appState.readIndicators.push(no);
+                saveState();
+                updateMasteryUI();
+            }
+            switchTab("materi");
+            setTimeout(() => {
+                const el = document.getElementById(`materi-card-${no}`);
+                if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "center" });
+                    el.classList.add("ring-2", "ring-emerald-500");
+                    setTimeout(() => el.classList.remove("ring-2", "ring-emerald-500"), 1800);
+                }
+            }, 250);
+        }
+
+        // Render Kartu Materi 20 Indikator
+        function renderMateriCards() {
+            const activeTopic = document.querySelector(".topic-btn.active")?.dataset.topic || "ALL";
+            const keyword = (document.getElementById("searchMateriInput")?.value || "").toLowerCase().trim();
+            const container = document.getElementById("materiCardsContainer");
+
+            const filtered = kisiKisiData.filter(item => {
+                const matchTopic = activeTopic === "ALL" || item.topic === activeTopic;
+                const matchText = !keyword ||
+                    item.tp.toLowerCase().includes(keyword) ||
+                    item.indicator.toLowerCase().includes(keyword) ||
+                    item.summary.toLowerCase().includes(keyword) ||
+                    item.topic.toLowerCase().includes(keyword);
+                return matchTopic && matchText;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Tidak ada materi yang cocok dengan kata kunci "<strong>${keyword}</strong>".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isRead = appState.readIndicators.includes(item.no);
+                const isMastered = appState.masteredIndicators.includes(item.no);
+
+                return `
+                    <article id="materi-card-${item.no}" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 transition">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+                                    Topik #${item.no} • ${item.topic}
+                                </span>
+                                ${isMastered ? `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">✓ Tuntas di Kuis</span>` : ""}
+                            </div>
+
+                            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                                ${item.tp}
+                            </h3>
+
+                            <!-- Ilustrasi Visual Topik -->
+                            <div class="overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+                                ${getTopicIllustration(item.no)}
+                            </div>
+
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                ${item.summary}
+                            </p>
+
+                            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200">
+                                <strong>💡 Tips Cepat Hafal:</strong> ${item.tip}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <button type="button" onclick="toggleReadIndicator(${item.no})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${isRead ? "bg-emerald-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/30"}">
+                                ${isRead ? "✓ Sudah Dipelajari" : "Tandai Sudah Dipelajari"}
+                            </button>
+
+                            <button type="button" onclick="jumpToIndicatorQuestion(${item.no})" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                                Latihan Soal #${item.no} →
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function toggleReadIndicator(no) {
+            const idx = appState.readIndicators.indexOf(no);
+            if (idx >= 0) {
+                appState.readIndicators.splice(idx, 1);
+            } else {
+                appState.readIndicators.push(no);
+            }
+            saveState();
+            updateMasteryUI();
+            renderMateriCards();
+        }
+
+        function jumpToIndicatorQuestion(no) {
+            switchTab("kuis");
+            startQuiz("all", no - 1);
+        }
+
+        // Logika Simulasi Mikroskop (Lab 1)
+        function updateMicroscopeSim() {
+            const totalZoom = okulerVal * objektifVal;
+            const scaleFactor = Math.min(2.2, Math.max(0.75, totalZoom / 120));
+            const blurPx = Math.abs(fokusVal - 50) * 0.08;
+
+            document.getElementById("microFormulaText").innerHTML =
+                `${okulerVal}× × ${objektifVal}× = <span class="text-emerald-600 dark:text-emerald-400">${totalZoom.toLocaleString("id-ID")}×</span>`;
+            document.getElementById("microBadgeZoom").textContent = `${totalZoom.toLocaleString("id-ID")}×`;
+
+            const specimen = document.getElementById("microSpecimen");
+            specimen.style.transform = `scale(${scaleFactor.toFixed(2)})`;
+            specimen.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+
+            const fokusLabel = document.getElementById("fokusLabel");
+            if (blurPx < 0.8) {
+                fokusLabel.textContent = "Fokus Tajam";
+                fokusLabel.className = "text-emerald-600 dark:text-emerald-400 font-bold";
+            } else if (fokusVal < 50) {
+                fokusLabel.textContent = "Kurang Mendekat (Putar Mikrometer)";
+                fokusLabel.className = "text-amber-600 dark:text-amber-400 font-bold";
+            } else {
+                fokusLabel.textContent = "Melewati Fokus (Putar Balik)";
+                fokusLabel.className = "text-amber-600 dark:text-amber-400 font-bold";
+            }
+
+            let note = "";
+            if (totalZoom <= 100) {
+                note = "Perbesaran rendah: ideal untuk survei awal letak jaringan dan struktur besar.";
+            } else if (totalZoom <= 600) {
+                note = "Perbesaran menengah: jelas untuk mengamati dinding sel, inti sel, dan kloroplas.";
+            } else {
+                note = "Perbesaran tinggi: detail organel sangat diperbesar, memerlukan pencahayaan & fokus halus yang presisi.";
+            }
+            document.getElementById("microDetailNote").textContent = note;
+        }
+
+        // Logika Simulasi Menu Sarapan Olahraga (Lab 3)
+        function renderFoodSim() {
+            const container = document.getElementById("foodMenuList");
+            container.innerHTML = foodItems.map(food => {
+                const active = selectedFoods.has(food.id);
+                return `
+                    <button type="button" onclick="toggleFood('${food.id}')" class="p-3.5 rounded-2xl border text-left transition flex items-start justify-between gap-2 ${active ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"}">
+                        <div>
+                            <div class="font-bold text-sm text-slate-900 dark:text-white">${food.name}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${food.label}</div>
+                            <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1">${food.kcal} kkal</div>
+                        </div>
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${active ? "bg-emerald-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-transparent"}">✓</span>
+                    </button>
+                `;
+            }).join("");
+
+            let totalKcal = 0;
+            let hasKarbo = false;
+            let hasProtein = false;
+            let hasMikroOrAir = false;
+            let hasHeavyFat = false;
+
+            selectedFoods.forEach(id => {
+                const f = foodItems.find(item => item.id === id);
+                if (!f) return;
+                totalKcal += f.kcal;
+                if (f.type === "karbo") hasKarbo = true;
+                if (f.type === "protein") hasProtein = true;
+                if (f.type === "mikro" || f.type === "air") hasMikroOrAir = true;
+                if (f.type === "lemak_berat") hasHeavyFat = true;
+            });
+
+            document.getElementById("mealEnergyVal").textContent = `${totalKcal} kkal`;
+            document.getElementById("mealProteinStatus").textContent = hasProtein ? "Tersedia (Mendukung jaringan & Hb)" : "Belum ada";
+            document.getElementById("mealMicroStatus").textContent = hasMikroOrAir ? "Tersedia" : "Perlu ditambah";
+
+            const box = document.getElementById("mealFeedbackBox");
+            if (selectedFoods.size === 0) {
+                box.className = "p-3.5 rounded-xl bg-amber-100/80 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 text-xs sm:text-sm leading-relaxed";
+                box.textContent = "Menu masih kosong. Pilih kombinasi karbohidrat, protein, buah/air agar energi tubuh siap sebelum berolahraga.";
+            } else if (hasKarbo && hasProtein && hasMikroOrAir && !hasHeavyFat) {
+                box.className = "p-3.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm leading-relaxed font-medium";
+                box.textContent = "Kombinasi sangat seimbang! Karbohidrat memberi energi terukur, protein mendukung jaringan & hemoglobin, serta air/buah menjaga kesegaran saat berolahraga.";
+            } else if (hasHeavyFat) {
+                box.className = "p-3.5 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-900 dark:text-rose-200 text-xs sm:text-sm leading-relaxed";
+                box.textContent = "Perhatian: Makanan terlalu tinggi lemak jenuh/gorengan sebelum olahraga dapat memperlambat pencernaan dan membuat perut terasa berat.";
+            } else {
+                box.className = "p-3.5 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-200 text-xs sm:text-sm leading-relaxed";
+                box.textContent = "Cukup baik, namun lengkapi variasi karbohidrat, protein/zat besi, serta buah/air agar gizi seimbang sebelum beraktivitas fisik terpenuhi.";
+            }
+        }
+
+        function toggleFood(id) {
+            if (selectedFoods.has(id)) {
+                selectedFoods.delete(id);
+            } else {
+                selectedFoods.add(id);
+            }
+            renderFoodSim();
+        }
+
+        // Logika Kuis SAS IPA
+        function startQuiz(mode = "all", jumpIndex = 0) {
+            document.getElementById("quizResultSummary").classList.add("hidden");
+            document.getElementById("quizActiveContainer").classList.remove("hidden");
+
+            let pool = [...quizQuestions];
+            if (mode === "weak") {
+                const weakList = pool.filter(q => !appState.masteredIndicators.includes(q.indicatorNo));
+                pool = weakList.length > 0 ? weakList : pool;
+            } else if (mode === "10") {
+                pool = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+            }
+
+            currentQuizSet = pool;
+            currentQuestionIndex = Math.min(Math.max(0, jumpIndex), currentQuizSet.length - 1);
+            userAnswers = {};
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = currentQuizSet[currentQuestionIndex];
+            if (!q) return;
+
+            const total = currentQuizSet.length;
+            document.getElementById("quizProgressLabel").textContent = `Soal ${currentQuestionIndex + 1} dari ${total}`;
+            document.getElementById("quizProgressBar").style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+            document.getElementById("quizIndicatorTag").textContent = `Indikator Kisi-Kisi #${q.indicatorNo}`;
+            document.getElementById("quizStimulusBox").innerHTML = `<strong>Bacaan / Stimulus:</strong> ${q.stimulus}`;
+            document.getElementById("quizQuestionText").textContent = q.question;
+
+            // Hitung skor sementara
+            let correctCount = 0;
+            Object.keys(userAnswers).forEach(idx => {
+                const qItem = currentQuizSet[Number(idx)];
+                if (qItem && userAnswers[idx] === qItem.answer) {
+                    correctCount++;
+                }
+            });
+            const livePct = Object.keys(userAnswers).length > 0
+                ? Math.round((correctCount / total) * 100)
+                : 0;
+            document.getElementById("quizScoreLive").textContent = `Benar: ${correctCount}/${total} (${livePct}%)`;
+
+            const optionsList = document.getElementById("quizOptionsList");
+            const chosen = userAnswers[currentQuestionIndex];
+            const letters = ["A", "B", "C", "D"];
+
+            optionsList.innerHTML = q.options.map((optText, i) => {
+                let btnClass = "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400";
+                if (chosen !== undefined) {
+                    if (i === q.answer) {
+                        btnClass = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold";
+                    } else if (i === chosen && chosen !== q.answer) {
+                        btnClass = "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200";
+                    } else {
+                        btnClass = "border-slate-200 dark:border-slate-800 opacity-65";
+                    }
+                }
+
+                return `
+                    <button type="button" onclick="selectQuizOption(${i})" class="w-full text-left p-4 rounded-2xl border-2 ${btnClass} transition flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">${letters[i]}</span>
+                        <span class="text-sm sm:text-base leading-snug">${optText}</span>
+                    </button>
+                `;
+            }).join("");
+
+            const expBox = document.getElementById("quizExplanationBox");
+            if (chosen !== undefined) {
+                const isCorrect = chosen === q.answer;
+                expBox.classList.remove("hidden");
+                expBox.className = isCorrect
+                    ? "p-4 sm:p-5 rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50/80 dark:bg-emerald-950/30 text-sm leading-relaxed space-y-1.5"
+                    : "p-4 sm:p-5 rounded-2xl border border-rose-300 dark:border-rose-700 bg-rose-50/80 dark:bg-rose-950/30 text-sm leading-relaxed space-y-1.5";
+                expBox.innerHTML = `
+                    <div class="font-bold ${isCorrect ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"}">
+                        ${isCorrect ? "✓ Jawaban Benar!" : "✕ Kurang Tepat — Mari Pelajari Pembahasannya"}
+                    </div>
+                    <p class="text-slate-700 dark:text-slate-200">${q.explanation}</p>
+                `;
+            } else {
+                expBox.classList.add("hidden");
+            }
+
+            document.getElementById("prevQuestionBtn").disabled = currentQuestionIndex === 0;
+            const nextBtn = document.getElementById("nextQuestionBtn");
+            nextBtn.textContent = currentQuestionIndex === total - 1 ? "Selesai & Lihat Nilai ✓" : "Soal Berikutnya →";
+        }
+
+        function selectQuizOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            const q = currentQuizSet[currentQuestionIndex];
+
+            if (!appState.readIndicators.includes(q.indicatorNo)) {
+                appState.readIndicators.push(q.indicatorNo);
+            }
+            if (optionIndex === q.answer && !appState.masteredIndicators.includes(q.indicatorNo)) {
+                appState.masteredIndicators.push(q.indicatorNo);
+            }
+            saveState();
+            updateMasteryUI();
+            renderQuestion();
+        }
+
+        function finishQuiz() {
+            const total = currentQuizSet.length;
+            let correctCount = 0;
+            const missedIndicators = [];
+
+            currentQuizSet.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) {
+                    correctCount++;
+                } else {
+                    missedIndicators.push(q.indicatorNo);
+                }
+            });
+
+            const scorePct = Math.round((correctCount / total) * 100);
+            if (scorePct > appState.bestQuizPercent) {
+                appState.bestQuizPercent = scorePct;
+            }
+            saveState();
+            updateMasteryUI();
+
+            document.getElementById("quizActiveContainer").classList.add("hidden");
+            const summaryBox = document.getElementById("quizResultSummary");
+            summaryBox.classList.remove("hidden");
+
+            document.getElementById("resultScoreText").textContent =
+                `Skor Anda: ${scorePct}% (${correctCount} benar dari ${total} soal)`;
+
+            const msgBox = document.getElementById("resultMessageBox");
+            if (scorePct >= 90) {
+                document.getElementById("resultEmoji").textContent = "🌟";
+                document.getElementById("resultTitle").textContent = "Luar Biasa! Target Penguasaan ≥ 90% Tercapai!";
+                msgBox.className = "max-w-2xl mx-auto p-4 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 text-sm leading-relaxed";
+                msgBox.textContent = "Pemahamanmu terhadap kisi-kisi IPA sudah sangat matang untuk menghadapi Sumatif Akhir Semester. Tetap ulangi ringkasan singkat agar semakin percaya diri!";
+            } else {
+                document.getElementById("resultEmoji").textContent = "📚";
+                document.getElementById("resultTitle").textContent = "Terus Tingkatkan Hingga Mencapai ≥ 90%";
+                msgBox.className = "max-w-2xl mx-auto p-4 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 text-sm leading-relaxed";
+                const missedText = missedIndicators.length > 0
+                    ? ` Indikator yang perlu diulas lagi: #${missedIndicators.join(", #")}.`
+                    : "";
+                msgBox.textContent = `Kamu sudah berada di jalur yang tepat.${missedText} Buka tab Materi Interaktif untuk membaca kunci konsepnya, lalu coba kuis kembali.`;
+            }
+        }
+
+        // Inisialisasi Semua Event Listener
+        document.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            updateMasteryUI();
+            renderMateriCards();
+            updateMicroscopeSim();
+            renderFoodSim();
+            startQuiz("all", 0);
+
+            // Navigasi Tab
+            document.querySelectorAll(".nav-tab").forEach(btn => {
+                btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+            });
+
+            // Toggle Tema Gelap / Terang
+            document.getElementById("themeToggleBtn").addEventListener("click", () => {
+                const isDark = document.documentElement.classList.toggle("dark");
+                appState.theme = isDark ? "dark" : "light";
+                saveState();
+            });
+
+            // Filter Topik Materi
+            document.querySelectorAll(".topic-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".topic-btn").forEach(b => {
+                        b.className = "topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+                    });
+                    btn.className = "topic-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition";
+                    renderMateriCards();
+                });
+            });
+
+            // Pencarian Materi
+            document.getElementById("searchMateriInput").addEventListener("input", renderMateriCards);
+
+            // Kontrol Simulasi Mikroskop
+            document.querySelectorAll(".okuler-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".okuler-btn").forEach(b => {
+                        b.className = "okuler-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm";
+                    });
+                    btn.className = "okuler-btn py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-bold text-sm";
+                    okulerVal = Number(btn.dataset.val);
+                    updateMicroscopeSim();
+                });
+            });
+
+            document.querySelectorAll(".objektif-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".objektif-btn").forEach(b => {
+                        b.className = "objektif-btn py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-sm";
+                    });
+                    btn.className = "objektif-btn py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-bold text-sm";
+                    objektifVal = Number(btn.dataset.val);
+                    updateMicroscopeSim();
+                });
+            });
+
+            document.getElementById("fokusSlider").addEventListener("input", (e) => {
+                fokusVal = Number(e.target.value);
+                updateMicroscopeSim();
+            });
+
+            // Reset Menu Sarapan
+            document.getElementById("resetMealBtn").addEventListener("click", () => {
+                selectedFoods.clear();
+                renderFoodSim();
+            });
+
+            // Tombol Kuis
+            document.getElementById("startQuizBtn").addEventListener("click", () => {
+                const mode = document.getElementById("quizModeSelect").value;
+                startQuiz(mode, 0);
+            });
+
+            document.getElementById("retryQuizBtn").addEventListener("click", () => {
+                const mode = document.getElementById("quizModeSelect").value;
+                startQuiz(mode, 0);
+            });
+
+            document.getElementById("prevQuestionBtn").addEventListener("click", () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    renderQuestion();
+                }
+            });
+
+            document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+                if (currentQuestionIndex < currentQuizSet.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    finishQuiz();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
