@@ -26,18 +26,6 @@ Buka <http://localhost:8080/>.
 
 ## Deploy ke GitHub Pages
 
-### Opsi A — GitHub Actions (disarankan)
-
-Workflow sudah tersedia di `.github/workflows/deploy.yml`.
-
-1. Buat repository baru di GitHub, misalnya `persiapan-ipa`.
-2. Push folder ini ke branch `main`.
-3. Buka **Settings → Pages**, lalu pada **Build and deployment → Source** pilih **GitHub Actions**.
-4. Setiap push ke `main`, workflow akan menerbitkan situs otomatis.
-5. Situs tersedia di `https://<username>.github.io/persiapan-ipa/`.
-
-### Opsi B — Deploy dari branch
-
 1. Push folder ini ke branch `main`.
 2. Buka **Settings → Pages**, pilih **Deploy from a branch**.
 3. Pilih branch `main` dan folder `/ (root)`, lalu **Save**.
@@ -56,11 +44,14 @@ git remote add origin https://github.com/<username>/persiapan-ipa.git
 git push -u origin main
 ```
 
+### Catatan: deploy otomatis via GitHub Actions
+
+Alternatifnya, GitHub Pages dapat menerbitkan situs lewat Actions setiap push ke `main`. Namun Personal Access Token yang dipakai untuk push harus memiliki scope `workflow`, karena GitHub menolak push file di `.github/workflows/` tanpa scope tersebut. Untuk kesederhanaan, proyek ini memakai deploy dari branch.
+
 ## Struktur Proyek
 
 ```
 persiapan-ipa/
-├── .github/workflows/deploy.yml   # deploy otomatis ke GitHub Pages
 ├── .nojekyll                      # matikan pemrosesan Jekyll
 ├── .gitignore
 ├── LICENSE
